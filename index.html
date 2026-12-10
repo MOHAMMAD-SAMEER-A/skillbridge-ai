@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillBridge AI 2.0</title>
+
+<style>
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:white;
+    margin:0;
+}
+
+.header {
+    background:black;
+    padding:15px;
+    text-align:center;
+}
+
+.container {
+    padding:30px;
+    max-width:900px;
+    margin:auto;
+}
+
+input, textarea {
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:8px;
+    border:none;
+}
+
+button {
+    padding:12px;
+    background:#00c853;
+    border:none;
+    border-radius:8px;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.card {
+    background:white;
+    color:black;
+    padding:20px;
+    border-radius:10px;
+    margin-top:20px;
+}
+
+.leaderboard {
+    margin-top:20px;
+}
+
+.leaderboard div {
+    background:#ffffff22;
+    padding:10px;
+    margin:5px;
+    border-radius:8px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<h1>🚀 SkillBridge AI 2.0</h1>
+<p>Career Intelligence Platform</p>
+</div>
+
+<div class="container">
+
+<input id="username" placeholder="Enter your name">
+<textarea id="skills" placeholder="Enter your skills (Python, HTML, SQL, AI etc)"></textarea>
+
+<button onclick="login()">Login</button>
+<button onclick="analyze()">Analyze Skills</button>
+
+<div id="result"></div>
+
+<div class="leaderboard">
+<h2>🏆 Demo Leaderboard</h2>
+
+<div>Sameer — 95%</div>
+<div>Arjun — 90%</div>
+<div>Priya — 85%</div>
+
+</div>
+
+</div>
+
+<script>
+
+let loggedUser = "";
+
+window.onload = function(){
+let savedUser = localStorage.getItem("user");
+if(savedUser){
+document.getElementById("username").value = savedUser;
+}
+};
+
+function login(){
+
+loggedUser = document.getElementById("username").value.trim();
+
+if(!loggedUser){
+alert("Please enter your name first!");
+return;
+}
+
+alert("Welcome " + loggedUser);
+
+localStorage.setItem("user", loggedUser);
+
+}
+
+function hasSkill(skills, name){
+return new RegExp("\\b" + name + "\\b").test(skills);
+}
+
+function analyze(){
+
+let skills = document.getElementById("skills").value.toLowerCase().trim();
+
+if(!skills){
+alert("Please enter your skills first!");
+return;
+}
+
+let user = loggedUser || localStorage.getItem("user") || "Guest";
+
+let role = "General IT Intern";
+let readiness = 50;
+let missing = [];
+
+if(hasSkill(skills,"python")){
+role = "Backend Developer";
+readiness += 20;
+}
+else{
+missing.push("Python");
+}
+
+if(hasSkill(skills,"html") || hasSkill(skills,"css")){
+role = "Frontend Developer";
+readiness += 20;
+}
+else{
+missing.push("HTML/CSS");
+}
+
+if(hasSkill(skills,"sql") || hasSkill(skills,"mysql")){
+readiness += 15;
+}
+else{
+missing.push("SQL");
+}
+
+if(hasSkill(skills,"ai") || hasSkill(skills,"ml")){
+role = "AI Engineer";
+readiness += 30;
+}
+else{
+missing.push("AI Basics");
+}
+
+if(readiness>100) readiness=100;
+
+let roadmap = `
+Step 1: Learn missing skills: ${missing.join(", ")}
+<br>Step 2: Build portfolio projects
+<br>Step 3: Apply for internships
+`;
+
+let summary = `
+I am an aspiring ${role} skilled in ${skills}. 
+I am actively building real-world projects and seeking internship opportunities.
+`;
+
+document.getElementById("result").innerHTML = `
+
+<div class="card">
+
+<h2>Analysis Result</h2>
+
+<p><b>User:</b> ${user}</p>
+
+<p><b>Recommended Role:</b> ${role}</p>
+
+<p><b>Readiness Score:</b> ${readiness}%</p>
+
+<p><b>Missing Skills:</b> ${missing.join(", ")}</p>
+
+<p><b>Career Roadmap:</b><br>${roadmap}</p>
+
+<p><b>LinkedIn Summary:</b><br>${summary}</p>
+
+<button onclick="share()">Share Result</button>
+
+</div>
+`;
+
+}
+
+function share(){
+
+alert("Share this project on LinkedIn to increase engagement!");
+
+}
+
+</script>
+
+</body>
+</html>
